@@ -120,6 +120,86 @@ footer {
     /* 背景画像はJavaScriptから設定 */
 }
 
+
+/* ==========================================================
+   トップページ：メニュー表示ボタン
+   ========================================================== */
+
+/* 矢印ボタン */
+.menu-toggle {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    z-index: 1001;
+
+    border: none;
+    background: transparent;
+    color: white;
+
+    font-size: 35px;
+    cursor: pointer;
+
+    transition: transform 0.3s;
+}
+
+/* メニューが開いているときは矢印を上向きにする */
+.menu-toggle.is-open {
+    transform: translateX(-50%) rotate(180deg);
+}
+
+
+/* ==========================================================
+   トップページ：メニュー
+   ========================================================== */
+
+/* メニュー全体 */
+.top-menu {
+    position: fixed;
+    top: 0;
+    left: 50%;
+
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    width: 220px;
+    padding: 55px 20px 20px;
+
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 0 0 10px 10px;
+
+    /* 初期状態では画面上部に隠す */
+    transform: translate(-50%, -100%);
+
+    /* スライドアニメーション */
+    transition: transform 0.4s ease;
+}
+
+/* メニューを開いたとき */
+.top-menu.is-open {
+    transform: translate(-50%, 0);
+}
+
+/* メニューリンク */
+.top-menu a {
+    color: #242424;
+    text-decoration: none;
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+/* マウスを乗せたとき */
+.top-menu a:hover {
+    color: var(--accent);
+}
+
+
+
 /* タイトルとメニューを配置する領域 */
 .top-content {
     min-height: 100vh;
@@ -145,21 +225,6 @@ footer {
     margin-top: 0;
 }
 
-/* トップページのメニュー */
-.top-menu {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-    margin-top: auto;
-}
-
-/* トップページのメニューリンク */
-.top-menu a {
-    color: white;
-    text-decoration: none;
-    font-size: 17px;
-    letter-spacing: 2px;
-}
 
 /* メニューにマウスを乗せたとき */
 .top-menu a:hover {
