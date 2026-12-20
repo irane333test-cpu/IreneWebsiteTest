@@ -10,6 +10,35 @@ if(yearElement){
   yearElement.textContent = new Date().getFullYear();
 }
 
+// ==========================================================
+// トップページ：メニュー開閉
+// ==========================================================
+
+const menuToggle = document.getElementById("menu-toggle");
+const topMenu = document.getElementById("top-menu");
+
+// ボタンが存在するページだけ処理する
+if (menuToggle && topMenu) {
+
+    menuToggle.addEventListener("click", () => {
+
+        // メニューの開閉状態を切り替える
+        topMenu.classList.toggle("is-open");
+
+        // 矢印の向きを切り替える
+        menuToggle.classList.toggle("is-open");
+
+        // 現在の開閉状態を取得
+        const isOpen = topMenu.classList.contains("is-open");
+
+        // アクセシビリティ用の状態を更新
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+    });
+
+}
+
+
 function loadTopBackground() {
   // 背景画像を設定する要素を取得
   const topPage = document.body;
