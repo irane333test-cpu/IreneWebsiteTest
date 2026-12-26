@@ -126,6 +126,7 @@ footer {
    ========================================================== */
 
 /* 矢印ボタン */
+/* メニュー開閉ボタン */
 .menu-toggle {
     position: fixed;
     top: 25px;
@@ -141,11 +142,44 @@ footer {
     cursor: pointer;
 }
 
-/* メニューが開いているときは矢印を上向きにする */
+/* V・×を構成する2本の線 */
+.menu-toggle span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: 14px;
+    height: 1px;
+
+    background: white;
+
+    transition:
+        transform 0.35s ease,
+        background-color 0.35s ease;
+}
+
+/* 通常時：V */
+.menu-toggle span:first-child {
+    transform: translate(-90%, -50%) rotate(45deg);
+}
+
+.menu-toggle span:last-child {
+    transform: translate(-10%, -50%) rotate(-45deg);
+}
+
+/* メニュー展開時：黒色に変更 */
 .menu-toggle.is-open span {
     background: #242424;
 }
 
+/* メニュー展開時：× */
+.menu-toggle.is-open span:first-child {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.menu-toggle.is-open span:last-child {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
 /* ==========================================================
    トップページ：メニュー
    ========================================================== */
