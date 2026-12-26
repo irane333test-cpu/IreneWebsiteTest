@@ -142,10 +142,9 @@ footer {
 }
 
 /* メニューが開いているときは矢印を上向きにする */
-.menu-toggle.is-open {
-    transform: translateX(-50%) rotate(180deg);
+.menu-toggle.is-open span {
+    background: #242424;
 }
-
 
 /* ==========================================================
    トップページ：メニュー
