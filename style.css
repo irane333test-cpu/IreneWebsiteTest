@@ -128,9 +128,10 @@ footer {
 /* 矢印ボタン */
 /* メニュー開閉ボタン */
 .menu-toggle {
-    position: fixed;
-    top: 25px;
-    right: 30px;
+   position: fixed;
+   top: 25px;
+   left: 50%;
+   transform: translate(-50%,-50%);
 
     width: 35px;
     height: 30px;
